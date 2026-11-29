@@ -24,6 +24,8 @@ terminal blocks is enough.
 4. **One subsystem at a time.** Power rails → NFC → SD → audio → buttons.
 5. **Keep I2S wires short** (BCLK, LRC, DIN), and keep a solid ground return next
    to them. Hand-held jumper wires will produce noise no matter how good the amp.
+6. **Work on a silicone mat or a wooden board, not directly on a glass table.**
+   A hot iron and glass do not mix. Open a window or use a fume fan.
 
 ## Order of work
 
@@ -90,6 +92,8 @@ tone at low volume, then the full app.
 ## Soldering technique
 
 - Tin the tip; wipe on brass wool.
+- Solder headers with the plastic strip pushed into a breadboard first, so the
+  pins stay square while you solder the module on top.
 - Heat the **pad and the lead together** for 1–2 seconds, then feed solder into
   the joint (not onto the iron).
 - Remove the solder, then the iron; hold still while it cools.
