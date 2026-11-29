@@ -5,6 +5,8 @@ other modules stay **remote** on short cables so they can sit where the box need
 them. Female headers are sockets, not a bus: each one must be wired on the
 underside to an ESP32 pin or a power rail.
 
+**Visual version:** [`wiring/perfboard-solder-map.svg`](wiring/perfboard-solder-map.svg)
+
 ## Header map
 
 Use labelled female headers on the perfboard. Verify the module’s silkscreen;

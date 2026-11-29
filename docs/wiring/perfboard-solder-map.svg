@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; }
+      .title { font-size: 21px; font-weight: bold; fill: #0f172a; }
+      .sub { font-size: 13px; fill: #475569; }
+      .note { font-size: 13px; fill: #334155; }
+      .pinlabel { font-size: 13px; fill: #0f172a; }
+      .dest { font-size: 13px; fill: #0f172a; }
+      .legend { font-size: 13px; fill: #334155; }
+      .board { fill: #dcfce7; stroke: #166534; stroke-width: 2; rx: 12; }
+      .esp { fill: #dbeafe; stroke: #1e40af; stroke-width: 2; rx: 8; }
+      .header { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 6; }
+      .pin { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; }
+      .rail5 { stroke: #dc2626; }
+      .rail33 { stroke: #ea580c; }
+      .railgnd { stroke: #111827; }
+      .i2c { stroke: #2563eb; }
+      .spi { stroke: #7c3aed; }
+      .i2s { stroke: #16a34a; }
+      .btn { stroke: #475569; }
+      .wire { fill: none; stroke-width: 3; stroke-linecap: round; }
+      .thin { fill: none; stroke-width: 1.5; stroke: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1200" fill="#ffffff"/>
+  <text x="40" y="34" font-size="25" font-weight="bold" fill="#0f172a">CataBox perfboard — solder map</text>
+  <text x="40" y="56" class="sub">Female headers are sockets: each pin gets one wire on the underside to an ESP32 pin or a power rail.</text>
+
+  <!-- PANEL A: perfboard top view -->
+  <rect class="panel" x="30" y="70" width="780" height="610"/>
+  <text x="60" y="105" class="title">1. Perfboard top view</text>
+  <rect class="board" x="60" y="125" width="720" height="520"/>
+
+  <!-- rails -->
+  <line class="wire rail5" x1="80" y1="155" x2="760" y2="155"/>
+  <line class="wire rail33" x1="80" y1="185" x2="760" y2="185"/>
+  <line class="wire railgnd" x1="80" y1="215" x2="760" y2="215"/>
+  <text x="90" y="150" class="pinlabel" fill="#dc2626">5 V rail</text>
+  <text x="90" y="180" class="pinlabel" fill="#ea580c">3.3 V rail</text>
+  <text x="90" y="210" class="pinlabel" fill="#111827">GND rail</text>
+  <text x="580" y="148" class="sub">solder a bus across the row</text>
+
+  <!-- ESP32 -->
+  <rect class="esp" x="300" y="270" width="240" height="300"/>
+  <text x="420" y="405" text-anchor="middle" class="pinlabel" font-weight="bold">ESP32 devkit</text>
+  <text x="420" y="430" text-anchor="middle" class="sub">already in female headers</text>
+  <text x="420" y="455" text-anchor="middle" class="sub">wire header tails underneath</text>
+
+  <!-- NFC header -->
+  <rect class="header" x="85" y="280" width="165" height="60"/>
+  <text x="167" y="305" text-anchor="middle" class="pinlabel" font-weight="bold">NFC 4-pin</text>
+  <text x="167" y="326" text-anchor="middle" class="sub">VCC GND SDA SCL</text>
+
+  <!-- SD header -->
+  <rect class="header" x="590" y="280" width="165" height="60"/>
+  <text x="672" y="305" text-anchor="middle" class="pinlabel" font-weight="bold">SD 6-pin</text>
+  <text x="672" y="326" text-anchor="middle" class="sub">VCC GND CS SCK MISO MOSI</text>
+
+  <!-- AMP header -->
+  <rect class="header" x="590" y="390" width="165" height="60"/>
+  <text x="672" y="415" text-anchor="middle" class="pinlabel" font-weight="bold">AMP 7-pin</text>
+  <text x="672" y="436" text-anchor="middle" class="sub">VIN GND LRC BCLK DIN GAIN SD</text>
+
+  <!-- buttons -->
+  <rect class="header" x="85" y="400" width="165" height="52"/>
+  <text x="167" y="423" text-anchor="middle" class="pinlabel">PAUSE 2-pin</text>
+  <text x="167" y="441" text-anchor="middle" class="sub">GPIO32 · GND</text>
+  <rect class="header" x="85" y="470" width="165" height="52"/>
+  <text x="167" y="493" text-anchor="middle" class="pinlabel">RESTART 2-pin</text>
+  <text x="167" y="511" text-anchor="middle" class="sub">GPIO33 · GND</text>
+
+  <!-- USB note -->
+  <rect x="335" y="585" width="170" height="38" fill="#fff7ed" stroke="#fb923c" rx="8"/>
+  <text x="420" y="609" text-anchor="middle" class="note">USB-C cutout / extension</text>
+  <line class="thin" x1="420" y1="570" x2="420" y2="585"/>
+
+  <!-- legend -->
+  <line class="wire rail5" x1="90" y1="665" x2="120" y2="665"/><text x="128" y="669" class="legend">5 V</text>
+  <line class="wire rail33" x1="180" y1="665" x2="210" y2="665"/><text x="218" y="669" class="legend">3.3 V</text>
+  <line class="wire railgnd" x1="280" y1="665" x2="310" y2="665"/><text x="318" y="669" class="legend">GND</text>
+  <line class="wire i2c" x1="370" y1="665" x2="400" y2="665"/><text x="408" y="669" class="legend">I2C</text>
+  <line class="wire spi" x1="460" y1="665" x2="490" y2="665"/><text x="498" y="669" class="legend">SPI</text>
+  <line class="wire i2s" x1="550" y1="665" x2="580" y2="665"/><text x="588" y="669" class="legend">I2S</text>
+  <line class="wire btn" x1="640" y1="665" x2="670" y2="665"/><text x="678" y="669" class="legend">buttons</text>
+
+  <!-- PANEL B: NFC -->
+  <rect class="panel" x="840" y="70" width="350" height="235"/>
+  <text x="865" y="105" class="title">2. NFC — 4 wires</text>
+  <text x="865" y="125" class="sub">15–25 cm, twist with GND</text>
+  <g font-size="13">
+    <rect class="pin" x="865" y="140" width="80" height="28"/><text x="905" y="159" text-anchor="middle" class="pinlabel">VCC</text>
+    <line class="wire rail33" x1="945" y1="154" x2="1000" y2="154"/><text x="1010" y="159" class="dest">3.3 V rail</text>
+    <rect class="pin" x="865" y="175" width="80" height="28"/><text x="905" y="194" text-anchor="middle" class="pinlabel">GND</text>
+    <line class="wire railgnd" x1="945" y1="189" x2="1000" y2="189"/><text x="1010" y="194" class="dest">GND rail</text>
+    <rect class="pin" x="865" y="210" width="80" height="28"/><text x="905" y="229" text-anchor="middle" class="pinlabel">SDA</text>
+    <line class="wire i2c" x1="945" y1="224" x2="1000" y2="224"/><text x="1010" y="229" class="dest">GPIO 21</text>
+    <rect class="pin" x="865" y="245" width="80" height="28"/><text x="905" y="264" text-anchor="middle" class="pinlabel">SCL</text>
+    <line class="wire i2c" x1="945" y1="259" x2="1000" y2="259"/><text x="1010" y="264" class="dest">GPIO 22</text>
+  </g>
+
+  <!-- PANEL C: SD -->
+  <rect class="panel" x="1210" y="70" width="360" height="330"/>
+  <text x="1235" y="105" class="title">3. microSD — 6 wires</text>
+  <text x="1235" y="125" class="sub">10–15 cm; keep SPI short</text>
+  <g font-size="13">
+    <rect class="pin" x="1235" y="140" width="80" height="26"/><text x="1275" y="158" text-anchor="middle" class="pinlabel">VCC</text>
+    <line class="wire rail5" x1="1315" y1="153" x2="1370" y2="153"/><text x="1380" y="158" class="dest">5 V rail</text>
+    <rect class="pin" x="1235" y="173" width="80" height="26"/><text x="1275" y="191" text-anchor="middle" class="pinlabel">GND</text>
+    <line class="wire railgnd" x1="1315" y1="186" x2="1370" y2="186"/><text x="1380" y="191" class="dest">GND rail</text>
+    <rect class="pin" x="1235" y="206" width="80" height="26"/><text x="1275" y="224" text-anchor="middle" class="pinlabel">CS</text>
+    <line class="wire spi" x1="1315" y1="219" x2="1370" y2="219"/><text x="1380" y="224" class="dest">GPIO 5</text>
+    <rect class="pin" x="1235" y="239" width="80" height="26"/><text x="1275" y="257" text-anchor="middle" class="pinlabel">SCK</text>
+    <line class="wire spi" x1="1315" y1="252" x2="1370" y2="252"/><text x="1380" y="257" class="dest">GPIO 18</text>
+    <rect class="pin" x="1235" y="272" width="80" height="26"/><text x="1275" y="290" text-anchor="middle" class="pinlabel">MISO</text>
+    <line class="wire spi" x1="1315" y1="285" x2="1370" y2="285"/><text x="1380" y="290" class="dest">GPIO 19</text>
+    <rect class="pin" x="1235" y="305" width="80" height="26"/><text x="1275" y="323" text-anchor="middle" class="pinlabel">MOSI</text>
+    <line class="wire spi" x1="1315" y1="318" x2="1370" y2="318"/><text x="1380" y="323" class="dest">GPIO 23</text>
+  </g>
+
+  <!-- PANEL D: AMP -->
+  <rect class="panel" x="840" y="325" width="350" height="315"/>
+  <text x="865" y="360" class="title">4. MAX98357A — 7 wires</text>
+  <text x="865" y="380" class="sub">&lt;15 cm; speaker to + / − only</text>
+  <g font-size="13">
+    <rect class="pin" x="865" y="395" width="80" height="26"/><text x="905" y="413" text-anchor="middle" class="pinlabel">VIN</text>
+    <line class="wire rail5" x1="945" y1="408" x2="1000" y2="408"/><text x="1010" y="413" class="dest">5 V rail</text>
+    <rect class="pin" x="865" y="428" width="80" height="26"/><text x="905" y="446" text-anchor="middle" class="pinlabel">GND</text>
+    <line class="wire railgnd" x1="945" y1="441" x2="1000" y2="441"/><text x="1010" y="446" class="dest">GND rail</text>
+    <rect class="pin" x="865" y="461" width="80" height="26"/><text x="905" y="479" text-anchor="middle" class="pinlabel">LRC</text>
+    <line class="wire i2s" x1="945" y1="474" x2="1000" y2="474"/><text x="1010" y="479" class="dest">GPIO 26</text>
+    <rect class="pin" x="865" y="494" width="80" height="26"/><text x="905" y="512" text-anchor="middle" class="pinlabel">BCLK</text>
+    <line class="wire i2s" x1="945" y1="507" x2="1000" y2="507"/><text x="1010" y="512" class="dest">GPIO 27</text>
+    <rect class="pin" x="865" y="527" width="80" height="26"/><text x="905" y="545" text-anchor="middle" class="pinlabel">DIN</text>
+    <line class="wire i2s" x1="945" y1="540" x2="1000" y2="540"/><text x="1010" y="545" class="dest">GPIO 25</text>
+    <rect class="pin" x="865" y="560" width="80" height="26"/><text x="905" y="578" text-anchor="middle" class="pinlabel">GAIN</text>
+    <text x="1010" y="578" class="dest">leave open (9 dB)</text>
+    <rect class="pin" x="865" y="593" width="80" height="26"/><text x="905" y="611" text-anchor="middle" class="pinlabel">SD</text>
+    <line class="wire rail5" x1="945" y1="606" x2="1000" y2="606"/><text x="1010" y="611" class="dest">5 V (enable)</text>
+  </g>
+
+  <!-- PANEL E: buttons -->
+  <rect class="panel" x="1210" y="420" width="360" height="260"/>
+  <text x="1235" y="455" class="title">5. Buttons — 2 wires each</text>
+  <text x="1235" y="475" class="sub">other side goes to GND</text>
+  <g font-size="13">
+    <rect class="pin" x="1235" y="495" width="90" height="28"/><text x="1280" y="514" text-anchor="middle" class="pinlabel">PAUSE</text>
+    <line class="wire btn" x1="1325" y1="509" x2="1380" y2="509"/><text x="1390" y="514" class="dest">GPIO 32</text>
+    <rect class="pin" x="1235" y="535" width="90" height="28"/><text x="1280" y="554" text-anchor="middle" class="pinlabel">PAUSE</text>
+    <line class="wire railgnd" x1="1325" y1="549" x2="1380" y2="549"/><text x="1390" y="554" class="dest">GND</text>
+    <rect class="pin" x="1235" y="590" width="90" height="28"/><text x="1280" y="609" text-anchor="middle" class="pinlabel">RESTART</text>
+    <line class="wire btn" x1="1325" y1="604" x2="1380" y2="604"/><text x="1390" y="609" class="dest">GPIO 33</text>
+    <rect class="pin" x="1235" y="630" width="90" height="28"/><text x="1280" y="649" text-anchor="middle" class="pinlabel">RESTART</text>
+    <line class="wire railgnd" x1="1325" y1="644" x2="1380" y2="644"/><text x="1390" y="649" class="dest">GND</text>
+  </g>
+
+  <!-- PANEL F: box side view -->
+  <rect class="panel" x="30" y="700" width="1540" height="475"/>
+  <text x="60" y="735" class="title">6. Where it lives in the box — side view</text>
+  <text x="60" y="755" class="sub">NFC under the lid · SD through the wall · amp on the board · speaker at the front</text>
+
+  <!-- box outline -->
+  <rect x="90" y="790" width="1420" height="340" fill="#f1f5f9" stroke="#334155" stroke-width="3" rx="18"/>
+  <line x1="90" y1="815" x2="1510" y2="815" stroke="#334155" stroke-width="3"/>
+
+  <!-- figurine -->
+  <circle cx="760" cy="750" r="30" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+  <rect x="738" y="775" width="44" height="22" fill="#fde68a" stroke="#92400e" stroke-width="2" rx="6"/>
+  <circle cx="760" cy="790" r="8" fill="#7c3aed"/>
+  <text x="810" y="755" class="note">figurine with NFC tag + magnet</text>
+
+  <!-- NFC module -->
+  <rect x="650" y="825" width="220" height="45" fill="#dbeafe" stroke="#1e40af" stroke-width="2" rx="6"/>
+  <text x="760" y="853" text-anchor="middle" class="pinlabel">PN532 — flat under lid</text>
+  <text x="760" y="887" text-anchor="middle" class="sub">2–8 mm below top, no metal</text>
+  <line class="wire i2c" x1="760" y1="870" x2="760" y2="1010"/>
+  <text x="775" y="950" class="legend" fill="#2563eb">4-wire I2C</text>
+
+  <!-- SD module -->
+  <rect x="1370" y="860" width="90" height="150" fill="#ede9fe" stroke="#6d28d9" stroke-width="2" rx="6"/>
+  <text x="1415" y="900" text-anchor="middle" class="pinlabel">SD</text>
+  <text x="1415" y="920" text-anchor="middle" class="pinlabel">module</text>
+  <rect x="1455" y="905" width="18" height="8" fill="#334155"/>
+  <text x="1480" y="912" class="legend">card slot</text>
+  <line class="wire spi" x1="1370" y1="980" x2="940" y2="1020"/>
+  <text x="1180" y="990" class="legend" fill="#7c3aed">6-wire SPI</text>
+
+  <!-- perfboard -->
+  <rect x="520" y="1015" width="420" height="85" fill="#dcfce7" stroke="#166534" stroke-width="2" rx="8"/>
+  <text x="730" y="1045" text-anchor="middle" class="pinlabel">perfboard + ESP32</text>
+  <text x="730" y="1065" text-anchor="middle" class="sub">bottom, on standoffs</text>
+  <text x="730" y="1085" text-anchor="middle" class="sub">USB-C at the back</text>
+
+  <!-- amp -->
+  <rect x="320" y="1020" width="130" height="65" fill="#fef3c7" stroke="#b45309" stroke-width="2" rx="8"/>
+  <text x="385" y="1048" text-anchor="middle" class="pinlabel">MAX98357A</text>
+  <text x="385" y="1068" text-anchor="middle" class="sub">on perfboard</text>
+  <line class="wire i2s" x1="450" y1="1050" x2="520" y2="1050"/>
+  <text x="465" y="1040" class="legend" fill="#16a34a">I2S</text>
+
+  <!-- speaker -->
+  <rect x="160" y="980" width="140" height="110" fill="#ffffff" stroke="#475569" stroke-width="2" rx="10"/>
+  <circle cx="230" cy="1035" r="36" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="230" y="1078" text-anchor="middle" class="pinlabel">speaker</text>
+  <line class="wire i2s" x1="300" y1="1035" x2="320" y2="1035"/>
+  <text x="302" y="1025" class="legend">+ / −</text>
+  <text x="160" y="960" class="note">speaker grille at front</text>
+
+  <!-- buttons -->
+  <circle cx="540" cy="785" r="18" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <circle cx="600" cy="785" r="18" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="630" y="790" class="legend">pause / restart</text>
+  <line class="wire btn" x1="540" y1="803" x2="540" y2="1015"/>
+  <line class="wire btn" x1="600" y1="803" x2="600" y2="1015"/>
+
+  <!-- usb -->
+  <rect x="1480" y="1035" width="32" height="45" fill="#111827" rx="5"/>
+  <text x="1440" y="1100" class="legend">USB-C cutout</text>
+
+  <!-- notes -->
+  <text x="60" y="1160" class="note">Pin order must match the module silkscreen. Pin 1 is the square pad / module marking. Verify each header with a multimeter before plugging anything in.</text>
+</svg>
