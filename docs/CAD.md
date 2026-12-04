@@ -89,6 +89,13 @@ Test the fits and the tag range, then adjust the parameters and print the tray.
   verify every dimension yourself.
 - Bambu Studio is a slicer, not a CAD modeller.
 
+## Battery (optional)
+
+v1 is USB-powered. If you want a USB power bank inside the box, leave a pocket
+and a charge-port cutout. An internal 18650/LiFePO4 pack needs a protected cell,
+charger, 5 V boost, switch and fuse, plus a serviceable compartment. Decide
+before the final print.
+
 ## Assembly order
 
 1. Print the fit coupon; tune clearances.

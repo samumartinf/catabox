@@ -48,6 +48,25 @@ the prototype and skip this step.
 - GND rail: ESP32, PN532, SD module, amp, both buttons.
 - 470 µF across 5 V/GND near the amp; 100 nF near the SD module if you have one.
 - Use red for 5 V, orange for 3.3 V, black for GND, and keep the rails separate.
+- `5V`/`VIN` is the USB 5 V rail, not a regulated output from the ESP32 chip.
+  Measure it with USB connected; it should read ~5 V. Never feed the SD module
+  or amp from `3V3`.
+
+### Battery (optional)
+
+v1 is USB-powered. A battery is not required, and the firmware has no charging
+or low-voltage management.
+
+- **Simplest:** a 5 V USB power bank plugged into the ESP32 USB-C. No soldering,
+  no firmware changes; just leave a pocket and a charge-port cutout.
+- **Internal 18650/LiFePO4:** needs a protected cell, a charger, a **5 V 2 A
+  boost**, a switch and a fuse. Do not connect 3.7 V directly to `VIN` or
+  `3V3`; the devkit regulator may not start. LiFePO4 is safer than Li-ion.
+- **Firmware:** basic playback needs no changes. A low-battery indicator would
+  need a divider to an ADC pin and a small code change; that is a later feature.
+
+Decide before printing the final enclosure: a battery pocket, switch and charge
+port change the shell.
 
 ### 3. Buttons
 
