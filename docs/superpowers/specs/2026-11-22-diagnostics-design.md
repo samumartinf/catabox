@@ -20,6 +20,8 @@ when the SD card is missing.
 | `diag_nfc` | PN532 init, firmware version, every UID tapped | PN532 only |
 | `diag_sd` | SPI mount, card type/size, `/stories` listing | SD module + card |
 | `diag_audio` | SD mount, MP3 decode, I2S amp, speaker | SD + amp + speaker |
+| `diag_tone` | 440 Hz beeps on GPIO25 through a series resistor | speaker only |
+| `diag_e2e` | real NFC, buttons and state machine; tone instead of MP3 | NFC + speaker |
 | `esp32dev` (normal) | Full app | everything |
 
 Commands:

@@ -9,6 +9,7 @@
 #include <cstring>
 
 #include "arduino_player.h"
+#include "config.h"
 #include "arduino_sd.h"
 #include "media.h"
 
@@ -88,6 +89,7 @@ void retry() {
 void diagAudioBegin() {
     Serial.println();
     Serial.println("CataBox diagnostic: audio");
+    Serial.printf("Digital gain: %.2f\n", catabox::kVolume);
     mounted = mountSd();
     if (!mounted) {
         Serial.println("SD is required for the audio diagnostic; retrying every 5 s");
