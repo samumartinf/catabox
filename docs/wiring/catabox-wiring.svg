@@ -89,6 +89,7 @@
   <text x="975" y="188" class="wirelabel">LRC</text>
   <text x="975" y="228" class="wirelabel">DIN</text>
 
+  <text x="1015" y="302" class="note">GAIN open · SD → 5 V</text>
   <text x="1015" y="322" class="note">VIN → 5 V · GND → common</text>
 
   <rect class="box" x="1300" y="130" width="70" height="120"/>

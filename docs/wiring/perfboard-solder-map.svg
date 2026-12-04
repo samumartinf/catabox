@@ -26,7 +26,7 @@
 
   <rect width="1600" height="1200" fill="#ffffff"/>
   <text x="40" y="34" font-size="25" font-weight="bold" fill="#0f172a">CataBox perfboard — solder map</text>
-  <text x="40" y="56" class="sub">Female headers are sockets: each pin gets one wire on the underside to an ESP32 pin or a power rail.</text>
+  <text x="40" y="56" class="sub">Female headers are sockets: each pin gets one wire on the underside. Logical layout, not to scale.</text>
 
   <!-- PANEL A: perfboard top view -->
   <rect class="panel" x="30" y="70" width="780" height="610"/>
@@ -56,12 +56,12 @@
   <!-- SD header -->
   <rect class="header" x="590" y="280" width="165" height="60"/>
   <text x="672" y="305" text-anchor="middle" class="pinlabel" font-weight="bold">SD 6-pin</text>
-  <text x="672" y="326" text-anchor="middle" class="sub">VCC GND CS SCK MISO MOSI</text>
+  <text x="672" y="326" text-anchor="middle" class="sub">see panel 3</text>
 
   <!-- AMP header -->
   <rect class="header" x="590" y="390" width="165" height="60"/>
   <text x="672" y="415" text-anchor="middle" class="pinlabel" font-weight="bold">AMP 7-pin</text>
-  <text x="672" y="436" text-anchor="middle" class="sub">VIN GND LRC BCLK DIN GAIN SD</text>
+  <text x="672" y="436" text-anchor="middle" class="sub">see panel 4</text>
 
   <!-- buttons -->
   <rect class="header" x="85" y="400" width="165" height="52"/>
@@ -121,24 +121,25 @@
 
   <!-- PANEL D: AMP -->
   <rect class="panel" x="840" y="325" width="350" height="315"/>
-  <text x="865" y="360" class="title">4. MAX98357A — 7 wires</text>
-  <text x="865" y="380" class="sub">&lt;15 cm; speaker to + / − only</text>
+  <text x="865" y="360" class="title">4. MAX98357A — board order</text>
+  <text x="865" y="380" class="sub">&lt;15 cm · speaker + / − only</text>
   <g font-size="13">
     <rect class="pin" x="865" y="395" width="80" height="26"/><text x="905" y="413" text-anchor="middle" class="pinlabel">VIN</text>
     <line class="wire rail5" x1="945" y1="408" x2="1000" y2="408"/><text x="1010" y="413" class="dest">5 V rail</text>
     <rect class="pin" x="865" y="428" width="80" height="26"/><text x="905" y="446" text-anchor="middle" class="pinlabel">GND</text>
     <line class="wire railgnd" x1="945" y1="441" x2="1000" y2="441"/><text x="1010" y="446" class="dest">GND rail</text>
-    <rect class="pin" x="865" y="461" width="80" height="26"/><text x="905" y="479" text-anchor="middle" class="pinlabel">LRC</text>
-    <line class="wire i2s" x1="945" y1="474" x2="1000" y2="474"/><text x="1010" y="479" class="dest">GPIO 26</text>
-    <rect class="pin" x="865" y="494" width="80" height="26"/><text x="905" y="512" text-anchor="middle" class="pinlabel">BCLK</text>
-    <line class="wire i2s" x1="945" y1="507" x2="1000" y2="507"/><text x="1010" y="512" class="dest">GPIO 27</text>
+    <rect class="pin" x="865" y="461" width="80" height="26"/><text x="905" y="479" text-anchor="middle" class="pinlabel">SD</text>
+    <line class="wire rail5" x1="945" y1="474" x2="1000" y2="474"/><text x="1010" y="479" class="dest">5 V (enable)</text>
+    <rect class="pin" x="865" y="494" width="80" height="26"/><text x="905" y="512" text-anchor="middle" class="pinlabel">GAIN</text>
+    <text x="1010" y="512" class="dest">leave open (9 dB)</text>
     <rect class="pin" x="865" y="527" width="80" height="26"/><text x="905" y="545" text-anchor="middle" class="pinlabel">DIN</text>
     <line class="wire i2s" x1="945" y1="540" x2="1000" y2="540"/><text x="1010" y="545" class="dest">GPIO 25</text>
-    <rect class="pin" x="865" y="560" width="80" height="26"/><text x="905" y="578" text-anchor="middle" class="pinlabel">GAIN</text>
-    <text x="1010" y="578" class="dest">leave open (9 dB)</text>
-    <rect class="pin" x="865" y="593" width="80" height="26"/><text x="905" y="611" text-anchor="middle" class="pinlabel">SD</text>
-    <line class="wire rail5" x1="945" y1="606" x2="1000" y2="606"/><text x="1010" y="611" class="dest">5 V (enable)</text>
+    <rect class="pin" x="865" y="560" width="80" height="26"/><text x="905" y="578" text-anchor="middle" class="pinlabel">BCLK</text>
+    <line class="wire i2s" x1="945" y1="573" x2="1000" y2="573"/><text x="1010" y="578" class="dest">GPIO 27</text>
+    <rect class="pin" x="865" y="593" width="80" height="26"/><text x="905" y="611" text-anchor="middle" class="pinlabel">LRC</text>
+    <line class="wire i2s" x1="945" y1="606" x2="1000" y2="606"/><text x="1010" y="611" class="dest">GPIO 26</text>
   </g>
+  <text x="865" y="633" class="sub">Board order: VIN GND SD GAIN DIN BCLK LRC</text>
 
   <!-- PANEL E: buttons -->
   <rect class="panel" x="1210" y="420" width="360" height="260"/>
@@ -158,7 +159,7 @@
   <!-- PANEL F: box side view -->
   <rect class="panel" x="30" y="700" width="1540" height="475"/>
   <text x="60" y="735" class="title">6. Where it lives in the box — side view</text>
-  <text x="60" y="755" class="sub">NFC under the lid · SD through the wall · amp on the board · speaker at the front</text>
+  <text x="60" y="755" class="sub">NFC under the lid · SD through the wall · amp on the board · speaker at the front (not to scale)</text>
 
   <!-- box outline -->
   <rect x="90" y="790" width="1420" height="340" fill="#f1f5f9" stroke="#334155" stroke-width="3" rx="18"/>

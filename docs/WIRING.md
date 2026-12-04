@@ -42,15 +42,18 @@ aligned to a cutout.
 
 ### MAX98357A — 7-pin
 
+This is the order on the purple MAX98357A board in the build photos. Some clones
+reorder the pins — always read the silkscreen.
+
 | Header pin | Connect to |
 |---|---|
-| VIN | 5 V rail |
+| VIN | 5 V rail (3.3 V is fine for a quiet test) |
 | GND | GND rail |
-| LRC | ESP32 GPIO 26 |
-| BCLK | ESP32 GPIO 27 |
-| DIN | ESP32 GPIO 25 |
-| GAIN | leave open (9 dB) |
 | SD | 5 V (enable / left channel) or leave open if the board has a pull-up |
+| GAIN | leave open (9 dB) |
+| DIN | ESP32 GPIO 25 |
+| BCLK | ESP32 GPIO 27 |
+| LRC | ESP32 GPIO 26 |
 
 Speaker: red to `+`, black to `−` on the amp’s screw terminal. Do not connect
 either speaker wire to GND. Keep the I2S cable short (<10–15 cm) and add a
@@ -72,7 +75,7 @@ Solder three bus rows on the perfboard and label them:
 
 - **5 V** — ESP32 `5V`/`VIN`, SD VCC, amp VIN
 - **3.3 V** — PN532 VCC
-- **GND** — ESP32, PN532, SD, amp, buttons, speaker return only through the amp
+- **GND** — ESP32, PN532, SD, amp, buttons. Never connect the speaker to GND.
 
 Add **470 µF** across 5 V/GND near the amp. Use 22 AWG for rails, 26–30 AWG for
 signals.

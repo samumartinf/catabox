@@ -31,8 +31,9 @@ terminal blocks is enough.
 
 ### 1. Solder headers to the modules
 
-- MAX98357A: 7-pin male header (LRC, BCLK, DIN, GND, VIN, GAIN, SD). If the
-  speaker terminal block is not attached, solder that too.
+- MAX98357A: 7-pin male header in the board’s printed order
+  (`VIN, GND, SD, GAIN, DIN, BCLK, LRC` on the purple board in the photos). If
+  the speaker terminal block is not attached, solder that too.
 - PN532: male header for VCC, GND, SDA, SCL. Set the DIP switches to I2C.
 - microSD module: male header for VCC, GND, CS, SCK, MISO, MOSI.
 - ESP32: female headers on the perfboard; the devkit plugs in.
